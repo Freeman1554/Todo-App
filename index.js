@@ -95,7 +95,7 @@ app.delete("/todos/:id", (req, res, next) => {
         const id = parseInt(req.params.id);
     const newList = todo_List.length
     todo_List = todo_List.filter((t) => t.id !== id);
-    if(!todo_List === newList) return res.status(404).json({message: "Not found"})
+    if(todo_List.length === newList) return res.status(404).json({message: "Not found"})
         res.status(200).send("User deleted successfully");
         
     } catch (error) {
