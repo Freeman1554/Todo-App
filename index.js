@@ -8,14 +8,14 @@ const errorhandler = require("./errorHandler.js")
 
 dotenv.config()
 const app = express();
-const corsOptions = {
-  origin: 'http://example.com',//add your frontend server ip
-  optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
-};
+// const corsOptions = {
+//   origin: 'http://example.com',//add your frontend server ip
+//   optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
+// };
 
 app.use(express.json());
 app.use(logRequest);
-app.use(cors(corsOptions))
+app.use(cors())
 
 
 const PORT = process.env.PORT || 2000
@@ -62,7 +62,7 @@ app.get("/todo/active", (req, res) =>{
     res.status(200).json(activeTodos)
 })
 
-app.post("/todos", validateTodo, (req, res) => {
+app.post("/todos", validateTodo, (req, res, next) => {
    try {
      const {task} = req.body
     if(typeof task !== "string" ){ //if(!task || task.length <= 2)
@@ -76,7 +76,7 @@ app.post("/todos", validateTodo, (req, res) => {
    }
 })
 
-app.patch("/todos/:id", (req, res) => {
+app.patch("/todos/:id", (req, res, next) => {
    try {
      const id = parseInt(req.params.id);
      const newT = todo_List.find((t) => t.id === id)
@@ -90,7 +90,7 @@ app.patch("/todos/:id", (req, res) => {
    }
 })
 
-app.delete("/todos/:id", (req, res) => {
+app.delete("/todos/:id", (req, res, next) => {
     try {
         const id = parseInt(req.params.id);
     const newList = todo_List.length
